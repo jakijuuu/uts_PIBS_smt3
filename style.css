@@ -1,0 +1,312 @@
+/* FlowerGarden local font (place your font files in `fonts/` next to this stylesheet)
+   Recommended filenames (adjust if needed):
+     - fonts/flowergarden.woff2
+     - fonts/flowergarden.woff
+     - fonts/flowergarden.ttf
+     - fonts/flowergarden.otf
+   If you only have a single file (e.g. .ttf), put it in `fonts/` and keep the same basename.
+*/
+@font-face {
+  font-family: 'FlowerGarden';
+  /* include the actual file present in fonts/ (FlowerGarden-Bold.otf) and
+     keep the generic names for users who rename files */
+  src: url('./fonts/flowergarden.woff2') format('woff2'),
+       url('./fonts/flowergarden.woff') format('woff'),
+       url('./fonts/flowergarden.ttf') format('truetype'),
+       /* actual file found in this project: */
+       url('./fonts/FlowerGarden-Bold.otf') format('opentype'),
+       url('./fonts/flowergarden.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ET Providencia local font (found in ./fonts/ET_Providencia_Beta.ttf) */
+@font-face {
+  font-family: 'ET Providencia';
+  src: url('./fonts/ET_Providencia_Beta.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+ /* Use ET Providencia if available; fallback to FlowerGarden, Poppins then generic sans */
+  font-family: 'ET Providencia', 'FlowerGarden', 'Poppins', sans-serif;
+  font-size: 18px; /* slightly larger base size */
+  background: #FBF6EB; /* warm cream */
+  color: #3E2F2A; /* dark brown (global text color) */
+  line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header {
+  /* cream -> pastel-brown gradient */
+  background: linear-gradient(135deg, #FBF6EB, #D8C4AD);
+  padding: 15px 20px;
+  border-bottom: 2px solid #BDA089; /* pastel brown border */
+  text-align: center;
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Foto profil kecil & bulat */
+.WIN2025 {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #252000; /* soft pastel yellow */
+  box-shadow: 0 4px 12px rgba(101, 67, 33, 0.06);
+}
+
+.site-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #3E2F2A; /* dark brown title text */
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background: linear-gradient(135deg, #D8C4AD, #FBF6EB);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px 20px;
+  border-top: 2px solid #BDA089;
+}
+
+.footer-left, .footer-center, .footer-right {
+  flex: 1;
+  min-width: 200px;
+  text-align: center;
+}
+
+/* ===== MAIN ===== */
+.main-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+.site-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: #D8C4AD; /* pastel brown */
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: #3E2F2A; /* dark brown text */
+  background: #FFFDF6; /* light cream button */
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #BDA089;
+  font-weight: 600;
+  width: 100%;
+  text-align: center;
+  transition: 0.18s ease;
+}
+
+.site-nav a:hover {
+  background: #CBB6A0; /* slightly deeper pastel brown */
+  color: #3E2F2A;
+}
+
+.section-biodata, .aside-hobi {
+  background: #FFFDF6; /* soft cream */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(101,67,33,0.04);
+}
+
+.aside-hobi ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ===== SMARTPHONE (375 x 667) ===== */
+@media (max-width: 599px) {
+  .main-wrap {
+    flex-direction: column;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+}
+
+/* ===== TABLET PORTRAIT (600 x 900) ===== */
+@media (min-width: 600px) and (max-width: 899px) and (orientation: portrait) {
+  /* Navbar sejajar di atas */
+  .site-nav {
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    background: #D8C4AD; /* pastel brown in tablet */
+    padding: 15px 10px;
+    border-radius: 12px;
+  }
+
+  .site-nav a {
+    flex: none;
+    width: auto;
+    padding: 10px 20px;
+  }
+
+  /* Urutan konten utama */
+  .main-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: stretch;
+  }
+
+  /* Biodata normal */
+  .section-biodata {
+    width: 100%;
+  }
+
+  /* Hobi di bawah biodata dan sejajar tulisan */
+  .aside-hobi {
+    width: 100%;
+    text-align: center;
+  }
+
+  .aside-hobi ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+  }
+
+  .aside-hobi li {
+      background: none;
+      border: none;
+      color: #3E2F2A; /* dark brown list text */
+      font-weight: 600;
+      font-size: 15px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.02);
+    }
+}
+
+/* ==== KHUSUS TABLET LANDSCAPE (900x600) ==== */
+@media (min-width: 900px) and (max-width: 1024px) and (orientation: landscape) {
+  .main-wrap {
+    display: grid;
+    grid-template-areas:
+      "header header"
+      "nav section"
+      "aside aside"
+      "footer footer";
+    grid-template-columns: 25% 75%;
+    grid-template-rows: auto 1fr auto auto;
+    gap: 15px;
+  }
+
+  header {
+    grid-area: header;
+  }
+
+  nav.site-nav {
+    grid-area: nav;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  section.section-biodata {
+    grid-area: section;
+  }
+
+  aside.aside-hobi {
+    grid-area: aside;
+    width: 100%;
+  }
+
+  footer.site-footer {
+    grid-area: footer;
+  }
+}
+
+
+/* ===== DESKTOP (1280 x 720) ===== */
+@media (min-width: 1024px) {
+  .main-wrap {
+    display: grid;
+    grid-template-columns: 25% 50% 25%;
+    gap: 20px;
+  }
+
+  .site-nav {
+    grid-column: 1;
+  }
+
+  .section-biodata {
+    grid-column: 2;
+  }
+
+  .aside-hobi {
+    grid-column: 3;
+  }
+}
+
+/* ===== FIX POSISI FOTO PROFIL DI KIRI ATAS ===== */
+header.site-header {
+  width: 100%;
+  background: linear-gradient(135deg, #FBF6EB, #D8C4AD); /* match new header */
+  border-bottom: 2px solid #BDA089;
+  box-shadow: 0 6px 18px rgba(101,67,33,0.04);
+  padding: 10px 20px;
+}
+
+.header-inner {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  gap: 20px;
+}
+
+/* FOTO PROFIL DI SEBELAH KIRI */
+.WIN2025 {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #3E2F2A; /* soft pastel yellow */
+  box-shadow: 0 6px 16px rgba(101,67,33,0.06);
+}
+
+/* TEKS JADI DI KANAN FOTO */
+.site-title {
+  font-size: 2rem; /* slightly larger */
+  font-weight: bold;
+  color: #3E2F2A; /* dark brown title */
+  text-shadow: 0 2px 8px rgba(101,67,33,0.04); /* subtle warm shadow */
+  margin: 0;
+}
